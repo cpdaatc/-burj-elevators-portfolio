@@ -136,4 +136,36 @@
   }
   dressTitles();
   new MutationObserver(() => requestAnimationFrame(dressTitles)).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  /* ---------- v3: tile colors, kinetic scene, scroll-linked portal ---------- */
+  const palettes = ['tile-blue', 'tile-copper', 'tile-green', 'tile-purple', 'tile-navy'];
+  document.querySelectorAll('.icon-box, .cine-step-icon').forEach((el, i) => el.classList.add(palettes[i % palettes.length]));
+
+  const kin = document.querySelector('.kinetic');
+  if (kin) {
+    kin.querySelectorAll('.k-word').forEach((w, i) => { w.style.transitionDelay = `${Math.min(i * 0.09, 0.7)}s`; });
+    if (reduce || !('IntersectionObserver' in window)) kin.classList.add('in');
+    else {
+      const ko = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { kin.classList.add('in'); ko.disconnect(); } }), { threshold: 0.35 });
+      ko.observe(kin);
+      setTimeout(() => { if (kin.getBoundingClientRect().top < innerHeight) kin.classList.add('in'); }, 2500);
+    }
+  }
+
+  const hero = document.querySelector('.cine-hero');
+  const arch = document.querySelector('.cine-arch');
+  if (hero && arch && !reduce) {
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(() => {
+        const r = hero.getBoundingClientRect();
+        const k = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height)));
+        arch.style.setProperty('--py', `${(k * 40).toFixed(1)}px`);
+        arch.style.setProperty('--ps', (1.06 + k * 0.08).toFixed(3));
+        ticking = false;
+      });
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
 })();

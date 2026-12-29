@@ -223,3 +223,90 @@ html[dir="rtl"] .cine-progress span{margin-inline-start:0}
 :root:not([data-theme="dark"]) .cine-step.is-active{background:#f0781814}
 :root:not([data-theme="dark"]) .cine-progress{background:#17284e14}
 .cine-hero,.cine-hero *{transition-property:background-color,color,border-color;transition-duration:.3s}
+
+/* ================= v3: 3D icon tiles, floating tiles, sparkles, kinetic scene ================= */
+.tile-blue{--t1:#5b7cff;--t2:#2f45c8;--tg:#3b55e640}
+.tile-copper{--t1:#ffa24d;--t2:#e0610c;--tg:#f0781840}
+.tile-green{--t1:#34d399;--t2:#0e9f6e;--tg:#10b98140}
+.tile-purple{--t1:#a78bfa;--t2:#6d28d9;--tg:#7c3aed40}
+.tile-navy{--t1:#4a64b8;--t2:#17284e;--tg:#17284e40}
+
+/* every icon box becomes a glossy 3D tile */
+.icon-box,.cine-step-icon{position:relative;display:grid;place-items:center;border-radius:14px!important;color:#fff!important;
+  background:linear-gradient(145deg,var(--t1,#5b7cff),var(--t2,#2f45c8))!important;
+  box-shadow:0 10px 22px var(--tg,#3b55e640),inset 0 1px 0 #ffffff59,inset 0 -2px 0 #00000026!important;overflow:hidden}
+.icon-box::before,.cine-step-icon::before{content:"";position:absolute;inset:0 0 50% 0;background:linear-gradient(180deg,#ffffff4d,#ffffff00);border-radius:inherit;pointer-events:none}
+.icon-box svg,.cine-step-icon svg{position:relative;stroke:#fff!important;color:#fff!important;filter:drop-shadow(0 1px 1px #0003)}
+.icon-box{width:54px!important;height:54px!important}
+.icon-box svg{width:26px!important;height:26px!important}
+.cine-step.is-active .cine-step-icon,.cine-step.is-done .cine-step-icon{transform:translateY(-2px)}
+
+/* floating tiles */
+.float-tile{position:absolute;z-index:2;display:grid;place-items:center;width:58px;height:58px;border-radius:16px;color:#fff;
+  background:linear-gradient(145deg,var(--t1),var(--t2));box-shadow:0 16px 34px var(--tg),0 4px 10px #0002,inset 0 1px 0 #ffffff66,inset 0 -3px 0 #00000026;pointer-events:none}
+.float-tile::before{content:"";position:absolute;inset:0 0 50% 0;border-radius:inherit;background:linear-gradient(180deg,#ffffff55,#fff0)}
+.float-tile svg{position:relative;width:28px;height:28px;filter:drop-shadow(0 1px 1px #0003)}
+.ft1{top:-4%;inset-inline-start:2%;transform:rotate(-10deg)}
+.ft2{top:30%;inset-inline-end:-16%;transform:rotate(8deg);width:52px;height:52px}
+.ft3{bottom:-3%;inset-inline-start:-10%;transform:rotate(6deg);width:50px;height:50px}
+
+/* sparkles */
+.spark-wrap{position:absolute;z-index:2;color:#ffb875;pointer-events:none}
+.spark{display:block;width:100%;height:100%}
+.sp1{top:6%;inset-inline-end:4%;width:18px;height:18px}
+.sp2{top:52%;inset-inline-start:-6%;width:12px;height:12px;color:#8aa2ff}
+.sp3{bottom:16%;inset-inline-end:-4%;width:14px;height:14px}
+
+/* scroll-linked portal (set by JS) */
+.cine-arch img{transform:translate3d(0,var(--py,0px),0) scale(var(--ps,1.06));will-change:transform}
+
+/* kinetic statement scene */
+.kinetic{position:relative;overflow:hidden;padding-block:clamp(64px,10vw,140px);text-align:center;
+  background:radial-gradient(60% 80% at 50% 0%,#f0781814,transparent 70%),linear-gradient(180deg,var(--surface),var(--surface-alt))}
+:root[data-theme="dark"] .kinetic{background:radial-gradient(60% 80% at 50% 0%,#f078181f,transparent 70%),#0d1730}
+.kinetic-inner{position:relative;max-width:980px}
+.kinetic-kicker{margin:0 0 14px;color:var(--accent-text);font-weight:700}
+.kinetic-title{margin:0;font-size:clamp(2.3rem,6.4vw,5.4rem);line-height:1.25;font-weight:700;color:var(--heading)}
+.k-line{display:block}
+.k-accent{position:relative;display:inline-block;color:var(--accent-text);padding-bottom:.2em}
+.k-accent .swash{position:absolute;inset-inline:0;bottom:-.15em;width:100%;height:.28em;color:#f07818}
+.k-word{display:inline-block}
+.kt1{top:6%;inset-inline-start:4%;transform:rotate(-12deg)}
+.kt2{top:10%;inset-inline-end:6%;transform:rotate(10deg)}
+.kt3{bottom:4%;inset-inline-start:12%;transform:rotate(8deg);width:50px;height:50px}
+.kt4{bottom:8%;inset-inline-end:10%;transform:rotate(-8deg);width:50px;height:50px}
+.sp4{top:30%;inset-inline-start:22%;width:16px;height:16px}
+.sp5{bottom:28%;inset-inline-end:24%;width:12px;height:12px;color:#8aa2ff}
+@media (max-width:760px){
+  .float-tile{width:46px;height:46px;border-radius:13px}.float-tile svg{width:22px;height:22px}
+  .ft2{inset-inline-end:-10%}.ft3{inset-inline-start:-6%}
+  .kt1{top:2%;inset-inline-start:2%}.kt2{top:2%;inset-inline-end:2%}.kt3{bottom:0;inset-inline-start:4%}.kt4{bottom:0;inset-inline-end:4%}
+  .icon-box{width:48px!important;height:48px!important}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  .float-tile,.spark-wrap{animation:tileIn .9s cubic-bezier(.22,1,.36,1) both,tileFloat 2.4s ease-in-out .9s 2 alternate}
+  .ft2{animation-delay:.15s,1.05s}.ft3{animation-delay:.3s,1.2s}.sp2{animation-delay:.2s,1.1s}.sp3{animation-delay:.35s,1.25s}
+  .kinetic .float-tile,.kinetic .spark-wrap{animation:none;opacity:0;transform:translateY(20px) scale(.9)}
+  .kinetic.in .float-tile,.kinetic.in .spark-wrap{animation:tileIn .9s cubic-bezier(.22,1,.36,1) both,tileFloat 2.4s ease-in-out .9s 2 alternate}
+  .kinetic.in .kt2{animation-delay:.12s,1s}.kinetic.in .kt3{animation-delay:.24s,1.1s}.kinetic.in .kt4{animation-delay:.36s,1.2s}
+  .kinetic .k-word{opacity:0;transform:translateY(.5em);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
+  .kinetic.in .k-word{opacity:1;transform:none}
+  .kinetic .k-accent .swash path{stroke-dasharray:320;stroke-dashoffset:320;transition:stroke-dashoffset 1s cubic-bezier(.22,1,.36,1) .7s}
+  .kinetic.in .k-accent .swash path{stroke-dashoffset:0}
+  .icon-box{transition:transform .3s cubic-bezier(.22,1,.36,1)}
+  .card:hover .icon-box,.contact-card:hover .icon-box{transform:translateY(-3px) rotate(-4deg)}
+}
+@keyframes tileIn{from{opacity:0;translate:0 18px;scale:.85}to{opacity:1;translate:0 0;scale:1}}
+@keyframes tileFloat{from{translate:0 0}to{translate:0 -8px}}
+.kinetic-inner{padding-block:64px}
+.kt1{top:0}.kt2{top:6px}.kt3{bottom:-6px}.kt4{bottom:0}
+.kinetic + .service-strip{margin-top:clamp(28px,4vw,48px)}
+.k-accent{max-width:100%}
+@media (max-width:760px){
+  .kinetic-inner{padding-block:72px}
+  .kinetic-title{font-size:clamp(1.9rem,8.6vw,2.6rem)}
+  .k-accent{display:block}
+  .k-accent .swash{inset-inline:8%;width:84%}
+  .kt3{bottom:4px}.kt4{bottom:4px}
+}
