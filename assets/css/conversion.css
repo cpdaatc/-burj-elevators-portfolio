@@ -193,3 +193,5 @@ html[dir="rtl"] .cine-progress span{margin-inline-start:0}
 .cine-lead{text-wrap:balance}
 @media (min-width:861px){.contact-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.contact-cards .contact-card{margin:0}}
 @media (min-width:601px) and (max-width:860px){.contact-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+.contact-hours + .contact-hours{margin-top:2px}
+.contact-emergency{color:var(--accent-text)!important;font-weight:700}
