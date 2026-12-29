@@ -168,4 +168,27 @@
     addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }
+  /* ---------- v4: compact floating tour button after the first screen ---------- */
+  const setScrolled = () => root.classList.toggle('scrolled', scrollY > innerHeight * 0.6);
+  addEventListener('scroll', setScrolled, { passive: true }); setScrolled();
+  /* ---------- motion video: plays muted when visible, pause button, respects reduced motion ---------- */
+  const mv = document.querySelector('.motion-video'), mt = document.querySelector('.motion-toggle');
+  if (mv && mt) {
+    let userPaused = reduce;
+    const label = () => {
+      const paused = mv.paused;
+      mt.setAttribute('aria-pressed', String(paused));
+      const ar = paused ? 'تشغيل الفيديو' : 'إيقاف الفيديو', en = paused ? 'Play video' : 'Pause video';
+      mt.dataset.arLabel = ar; mt.dataset.enLabel = en; mt.setAttribute('aria-label', isAr() ? ar : en);
+    };
+    mv.addEventListener('play', label); mv.addEventListener('pause', label);
+    mt.addEventListener('click', () => { if (mv.paused) { userPaused = false; mv.play().catch(() => {}); } else { userPaused = true; mv.pause(); } });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting && !userPaused) mv.play().catch(() => {}); else if (!e.isIntersecting) mv.pause();
+      }), { threshold: 0.4 }).observe(mv);
+    }
+    document.addEventListener('visibilitychange', () => { if (document.hidden) mv.pause(); });
+    label();
+  }
 })();
