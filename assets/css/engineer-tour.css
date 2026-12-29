@@ -1,0 +1,31 @@
+.burj-guide{position:fixed;z-index:920;inset-inline-start:18px;bottom:max(18px,env(safe-area-inset-bottom));font-family:inherit;color:var(--ink,#1a2340);pointer-events:none;width:min(356px,calc(100vw - 92px))}
+.burj-guide button{font:inherit;cursor:pointer}
+.burj-guide-launch,.burj-guide-panel{pointer-events:auto}
+.burj-guide-launch{display:flex;align-items:center;gap:10px;min-height:54px;padding:5px 18px 5px 7px;border:1px solid #e3e9f4;border-radius:999px;color:#fff;background:linear-gradient(125deg,#141f47,#304890);box-shadow:0 10px 28px #141f4740;font-weight:800;font-size:.84rem;max-width:100%;white-space:nowrap;transition:transform .2s}
+.burj-guide-launch:hover{transform:translateY(-3px)}
+.burj-guide-launch img{width:45px;height:45px;object-fit:cover;object-position:50% 18%;border:2px solid var(--gold-500,#f07818);border-radius:50%;background:#f4f6fc}
+.burj-guide-launch span{padding-inline-end:3px}
+.burj-guide-panel[hidden],.burj-guide-launch[hidden],.burj-guide-media [hidden]{display:none!important}
+.burj-guide-panel{position:relative;display:flex;flex-direction:column;align-items:flex-start;max-height:calc(100dvh - 90px);overflow:visible;animation:burjGuideIn .28s ease}
+.burj-guide-media{position:relative;width:clamp(145px,29vh,230px);height:clamp(145px,29vh,230px);margin:0 0 -7px 0;align-self:center;filter:drop-shadow(0 8px 13px #141f4728);pointer-events:none;flex-shrink:0}
+.burj-guide-media img,.burj-guide-media video,.burj-guide-media canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent}
+.burj-guide-media .burj-guide-key-source{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.burj-guide-card{position:relative;width:100%;border:1px solid #dbe3ef;border-top:3px solid var(--gold-500,#f07818);border-radius:18px;background:#fff;box-shadow:0 16px 40px #141f4736;padding:12px 14px 14px;min-height:0}
+.burj-guide-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.burj-guide-name{color:var(--blue-950,#141f47);font-size:.94rem;font-weight:900}
+.burj-guide-top small{color:#64748b;font-size:.72rem}
+.burj-guide-close{border:0;background:#f0f3f8;color:#26395f;border-radius:50%;width:34px;height:34px;line-height:1;font-size:23px!important;flex:none}
+.burj-guide-progress{height:4px;background:#e8ecf8;border-radius:99px;overflow:hidden;margin-bottom:9px}
+.burj-guide-progress span{display:block;height:100%;background:var(--gold-500,#f07818);border-radius:99px;transition:width .25s}
+.burj-guide-title{margin:0;color:#1e2c68;font-size:1.05rem;font-weight:900;line-height:1.4}
+.burj-guide-copy{font-size:.88rem;line-height:1.65;color:#344260;margin:6px 0 9px;max-height:clamp(66px,20vh,155px);overflow:auto}
+.burj-guide-mode{font-size:.7rem;color:#64748b;display:block;margin:0 0 8px}
+.burj-guide-controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.burj-guide-controls button{min-height:36px;padding:6px 10px;font-size:.79rem;font-weight:800;border:1px solid #dbe3ef;background:#fff;color:#304890;border-radius:9px}
+.burj-guide-controls button:disabled{opacity:.4;cursor:default}
+.burj-guide-controls .burj-guide-next{margin-inline-start:auto;background:#304890;border-color:#304890;color:#fff}
+.burj-guide-controls button:focus-visible,.burj-guide-close:focus-visible,.burj-guide-launch:focus-visible{outline:3px solid #f07818;outline-offset:2px}
+@keyframes burjGuideIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.burj-guide{bottom:max(12px,env(safe-area-inset-bottom));inset-inline-start:10px;width:min(300px,calc(100vw - 80px))}.burj-guide-launch{min-height:48px;padding:4px 11px 4px 5px;font-size:.77rem}.burj-guide-launch img{width:38px;height:38px}.burj-guide-panel{max-height:calc(100dvh - 100px)}.burj-guide-media{width:clamp(112px,23vh,168px);height:clamp(112px,23vh,168px)}.burj-guide-card{padding:9px 10px 10px;border-radius:14px}.burj-guide-copy{font-size:.8rem;max-height:112px}.burj-guide-title{font-size:.95rem}.burj-guide-controls button{font-size:.75rem;padding:5px 8px;min-height:34px}}
+@media(max-height:520px){.burj-guide-media{width:100px;height:100px}.burj-guide-copy{max-height:65px}}
+@media(prefers-reduced-motion:reduce){.burj-guide-panel,.burj-guide-launch,.burj-guide-progress span{animation:none;transition:none}}

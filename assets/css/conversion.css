@@ -1,0 +1,94 @@
+/* Burj: typography, conversion sections and layout fixes (Dec 2026). Loaded after site-polish.css. */
+
+/* ---------- Typography: AL-Mohanad for Arabic, Segoe UI for Latin and digits ---------- */
+@font-face{font-family:"AL-Mohanad";src:url("../fonts/AL-Mohanad-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:"AL-Mohanad";src:url("../fonts/AL-Mohanad-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+
+html[lang="ar"]{font-size:17px}
+html[lang="ar"] body,
+html[lang="ar"] button,
+html[lang="ar"] input,
+html[lang="ar"] select,
+html[lang="ar"] textarea{font-family:"AL-Mohanad","Segoe UI",system-ui,sans-serif;font-synthesis:none}
+html[lang="ar"] body{font-size:1.0625rem;line-height:1.85}
+body{font-variant-numeric:tabular-nums}
+
+/* Headings: balanced lines, no single word left on the last line */
+h1,h2,h3,.section-title,.hero-copy h1,.page-hero h1,.cta-copy h2,.price-band h2{text-wrap:balance}
+p,li,.section-lead,.check-point span,summary span{text-wrap:pretty}
+html[lang="ar"] .section-title{line-height:1.5}
+html[lang="ar"] h3{font-size:1.2rem;line-height:1.55}
+
+/* Short labels never wrap */
+.btn,.btn span,.nav-link,.proof-item,.section-kicker,.header-cta,.filter-btn,.footer-links a,.trust-list li,.flow-step h3{white-space:nowrap}
+.btn{min-height:48px}
+
+/* Body copy never under 16px */
+.card p,.service-strip-item p,.value-item p,.process-step p,.contact-card p,.capability-card p{font-size:.98rem}
+
+/* ---------- 1. Content never stays hidden ---------- */
+.reveal.revealed-fallback{opacity:1;transform:none}
+@media print{.reveal{opacity:1!important;transform:none!important}}
+
+/* ---------- 2. Floating buttons do not cover the end of the page ---------- */
+.site-footer .footer-bottom{padding-bottom:92px}
+@media (max-width:600px){.site-footer .footer-bottom{padding-bottom:96px}}
+
+/* ---------- WhatsApp primary buttons ---------- */
+.btn-whatsapp svg{width:20px;height:20px;flex:none}
+.btn-whatsapp{display:inline-flex;align-items:center;gap:10px}
+.btn:active,.quote-submit:active{transform:scale(.97)}
+
+/* ---------- Process steps ---------- */
+.flow-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:flow}
+.flow-step{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);padding:24px 22px 22px;box-shadow:var(--shadow-sm)}
+.flow-step .icon-box{width:48px;height:48px;display:grid;place-items:center;margin-bottom:14px}
+.flow-step .icon-box svg{width:24px;height:24px}
+.flow-step h3{margin:0 0 6px;color:var(--heading)}
+.flow-step p{margin:0;color:var(--muted);font-size:.98rem;line-height:1.8}
+.flow-num{position:absolute;inset-inline-end:18px;top:16px;font-family:"Segoe UI",system-ui,sans-serif;font-weight:700;font-size:1.6rem;line-height:1;color:var(--accent-text);opacity:.55}
+@media (max-width:1050px){.flow-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.flow-steps{grid-template-columns:1fr}}
+
+/* ---------- Trust / track record ---------- */
+.trust-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:16px}
+.trust-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);padding:26px 24px;box-shadow:var(--shadow-sm)}
+.trust-card h3{margin:0 0 12px;color:var(--heading)}
+.trust-card p{margin:0;color:var(--muted)}
+.trust-card-feature{background:var(--button);border-color:var(--button);color:#fff}
+.trust-card-feature p{color:#dfe6f7}
+.trust-figure{display:flex;align-items:baseline;gap:10px;margin:0 0 10px!important;color:#fff!important;font-weight:700;font-size:1.25rem}
+.trust-figure bdi{font-family:"Segoe UI",system-ui,sans-serif;font-size:3rem;line-height:1}
+.trust-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.trust-list li{background:var(--soft);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:.92rem}
+.trust-brands{font-family:"Segoe UI",system-ui,sans-serif;font-weight:700;font-size:1.2rem;color:var(--heading)!important;margin:0 0 6px!important}
+@media (max-width:1050px){.trust-grid{grid-template-columns:1fr 1fr}.trust-card-feature{grid-column:1/-1}}
+@media (max-width:600px){.trust-grid{grid-template-columns:1fr}.trust-list li{white-space:normal}}
+
+/* ---------- Quote form ---------- */
+.quote-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.quote-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:clamp(20px,3vw,32px);box-shadow:var(--shadow-md)}
+.quote-field{display:grid;gap:6px}
+.quote-field-wide,.quote-error,.quote-submit,.quote-note{grid-column:1/-1}
+.quote-field label{font-weight:700;color:var(--heading);font-size:.95rem}
+.quote-field select,.quote-field input{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface-alt);color:var(--ink);font-size:1rem}
+.quote-field select:focus-visible,.quote-field input:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-color:var(--link)}
+.quote-field input[aria-invalid="true"]{border-color:#c0392b}
+.quote-error{margin:0;color:#c0392b;font-size:.92rem}
+.quote-submit{justify-self:start;cursor:pointer;border:0}
+.quote-note{margin:0;color:var(--muted);font-size:.85rem}
+@media (max-width:860px){.quote-grid{grid-template-columns:1fr}}
+@media (max-width:600px){.quote-form{grid-template-columns:1fr}.quote-submit{justify-self:stretch;justify-content:center}}
+
+/* ---------- FAQ ---------- */
+.faq-wrap{max-width:880px}
+.faq-list{display:grid;gap:10px}
+.faq-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);box-shadow:var(--shadow-sm)}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;min-height:56px;font-weight:700;color:var(--heading)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"";flex:none;width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.faq-item[open] summary::after{transform:translateY(3px) rotate(-135deg)}
+.faq-item summary:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:var(--radius-md)}
+.faq-item p{margin:0;padding:0 22px 20px;color:var(--muted);line-height:1.9}
+
+@media (prefers-reduced-motion:reduce){.faq-item summary::after{transition:none}.btn:active,.quote-submit:active{transform:none}}

@@ -94,9 +94,14 @@
     }
   }
 
-  function goTo(id) {
+  function goTo(id, syncHash = true) {
     id = String(id || '').replace('#', '').trim();
     closeMenu();
+    if (syncHash) {
+      const valid = ORDER.includes(id) || document.getElementById(id);
+      const hash = '#' + (valid ? id : 'home');
+      if (window.location.hash !== hash) history.pushState(null, '', hash);
+    }
     if (!id || id === 'main-content') return showView('home');
     if (ORDER.includes(id)) return showView(id);
     const el = document.getElementById(id);
@@ -318,6 +323,7 @@
 
   const stored = safeStorage.get();
   setLanguage(stored === 'en' ? 'en' : 'ar', false);
-  showView('home');
+  goTo(window.location.hash || 'home', false);
+  window.addEventListener('hashchange', () => goTo(window.location.hash || 'home', false));
   revealVisible();
 })();
