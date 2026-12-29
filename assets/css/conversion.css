@@ -195,3 +195,31 @@ html[dir="rtl"] .cine-progress span{margin-inline-start:0}
 @media (min-width:601px) and (max-width:860px){.contact-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
 .contact-hours + .contact-hours{margin-top:2px}
 .contact-emergency{color:var(--accent-text)!important;font-weight:700}
+
+/* ===== Hero follows the lighting mode: light variant (dark stays cinematic navy) ===== */
+:root:not([data-theme="dark"]) .cine-hero{color:var(--ink);background:#f4f6fb}
+:root:not([data-theme="dark"]) .cine-light{background:
+  radial-gradient(60% 70% at 72% 38%,#f0781826 0%,transparent 60%),
+  radial-gradient(50% 60% at 15% 90%,#3048901f 0%,transparent 70%),
+  linear-gradient(180deg,#ffffff 0%,#eef1f8 100%)}
+:root:not([data-theme="dark"]) .cine-kicker{color:#a34b08}
+:root:not([data-theme="dark"]) .cine-title{color:#17284e}
+:root:not([data-theme="dark"]) .cine-accent{color:#c45f0a}
+:root:not([data-theme="dark"]) .cine-lead{color:#52627a}
+:root:not([data-theme="dark"]) .cine-actions .btn-outline{color:#17284e;border-color:#17284e33;background:#ffffffb3}
+:root:not([data-theme="dark"]) .cine-actions .btn-outline:hover{background:#17284e;color:#fff;border-color:#17284e}
+:root:not([data-theme="dark"]) .cine-arch{box-shadow:0 30px 70px #17284e40,0 0 0 1px #17284e14}
+:root:not([data-theme="dark"]) .cine-arch::after{background:linear-gradient(180deg,transparent 60%,#17284e66 100%)}
+:root:not([data-theme="dark"]) .cine-chip{background:#ffffffd9;border-color:#17284e1f;color:#17284e;box-shadow:0 10px 26px #17284e26}
+:root:not([data-theme="dark"]) .cine-chip svg{color:#c45f0a}
+:root:not([data-theme="dark"]) .cine-stat{background:#ffffffcc;border-color:#17284e1a;box-shadow:0 8px 22px #17284e14}
+:root:not([data-theme="dark"]) .cine-num{color:#17284e}
+:root:not([data-theme="dark"]) .cine-stat:first-child .cine-num{color:#c45f0a}
+:root:not([data-theme="dark"]) .cine-label{color:#52627a}
+:root:not([data-theme="dark"]) .cine-steps-wrap{background:#ffffffb3;border-color:#17284e1a}
+:root:not([data-theme="dark"]) .cine-step{color:#52627a}
+:root:not([data-theme="dark"]) .cine-step-icon{background:#17284e0f}
+:root:not([data-theme="dark"]) .cine-step.is-active,:root:not([data-theme="dark"]) .cine-step.is-done{color:#17284e}
+:root:not([data-theme="dark"]) .cine-step.is-active{background:#f0781814}
+:root:not([data-theme="dark"]) .cine-progress{background:#17284e14}
+.cine-hero,.cine-hero *{transition-property:background-color,color,border-color;transition-duration:.3s}
