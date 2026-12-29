@@ -76,4 +76,64 @@
       window.open(`${WA}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
     });
   });
+  /* ---------- v2: cinematic hero, counters, steps, two-tone headings ---------- */
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // count-up for real figures only; final value always equals the written one
+  const fmt = (n) => n.toLocaleString('en-US');
+  function countUp(el) {
+    const end = Number(el.dataset.count);
+    if (reduce || !end) { el.textContent = fmt(end); return; }
+    const dur = 1200, t0 = performance.now();
+    const tick = (t) => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = fmt(Math.round(end * e));
+      if (k < 1) requestAnimationFrame(tick); else el.textContent = fmt(end);
+    };
+    requestAnimationFrame(tick);
+  }
+  const counters = [...document.querySelectorAll('[data-count]')];
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { countUp(e.target); io.unobserve(e.target); } }), { threshold: 0.6 });
+    counters.forEach((c) => io.observe(c));
+  }
+
+  // steps strip: one pass (under 5 s), then rests on the finished state
+  const strip = document.querySelector('.cine-steps-wrap');
+  if (strip) {
+    const steps = [...strip.querySelectorAll('.cine-step')];
+    const bar = strip.querySelector('.cine-progress');
+    const setStep = (i) => {
+      steps.forEach((s, j) => { s.classList.toggle('is-done', j < i); s.classList.toggle('is-active', j === i); });
+      bar.style.setProperty('--p', `${((i + 1) / steps.length) * 100}%`);
+    };
+    if (reduce) { setStep(steps.length - 1); }
+    else {
+      bar.style.setProperty('--p', '0%');
+      let i = 0;
+      const run = () => { setStep(i); i += 1; if (i < steps.length) setTimeout(run, 1000); };
+      setTimeout(run, 700);
+    }
+  }
+
+  // section headings: last word in copper, words rise in sequence
+  function dressTitles() {
+    document.querySelectorAll('.section-title').forEach((h) => {
+      if (h.querySelector('.t-word')) return;
+      const words = h.textContent.trim().split(/\s+/);
+      if (words.length < 2) return;
+      h.textContent = '';
+      words.forEach((w, i) => {
+        const span = document.createElement('span');
+        span.className = 't-word' + (i === words.length - 1 ? ' t-accent' : '');
+        span.textContent = w;
+        span.style.transitionDelay = `${Math.min(i * 0.08, 0.5)}s`;
+        h.append(span);
+        if (i < words.length - 1) h.append(' ');
+      });
+      if (!h.closest('.reveal')) h.classList.add('words-in');
+    });
+  }
+  dressTitles();
+  new MutationObserver(() => requestAnimationFrame(dressTitles)).observe(root, { attributes: true, attributeFilter: ['lang'] });
 })();
